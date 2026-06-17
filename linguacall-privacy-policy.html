@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — LinguaCall | Privacy Policy</title>
+  <style>
+    :root {
+      --bg:        #0A0A15;
+      --surface:   #12103A;
+      --border:    rgba(91,79,232,0.18);
+      --primary:   #5B4FE8;
+      --secondary: #00C896;
+      --text:      #E8E6F8;
+      --muted:     rgba(232,230,248,0.5);
+      --danger:    #E84F4F;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* ── Lang switcher ── */
+    .lang-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,21,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 12px 20px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      border-radius: 20px;
+      padding: 6px 20px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* ── Layout ── */
+    .section { display: none; }
+    .section.visible { display: block; }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* ── Header ── */
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .logo-icon {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+    }
+    .logo-text { font-size: 22px; font-weight: 700; color: #fff; }
+    .logo-sub  { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    h1 {
+      font-size: 30px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 40px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    .updated {
+      display: inline-block;
+      background: var(--secondary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 6px;
+      padding: 2px 10px;
+      margin-bottom: 8px;
+      letter-spacing: .5px;
+    }
+
+    /* ── Sections ── */
+    .block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+    .block-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .block-icon {
+      width: 36px; height: 36px;
+      background: var(--primary);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+    }
+    p { color: var(--muted); margin-bottom: 12px; }
+    p:last-child { margin-bottom: 0; }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+    }
+    ul li {
+      color: var(--muted);
+      padding: 6px 0 6px 20px;
+      position: relative;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    ul li:last-child { border-bottom: none; }
+    ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--secondary);
+      font-size: 12px;
+    }
+
+    .highlight {
+      background: rgba(91,79,232,0.12);
+      border: 1px solid rgba(91,79,232,0.25);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-top: 14px;
+      color: var(--text);
+      font-size: 14px;
+    }
+    .highlight strong { color: var(--secondary); }
+
+    /* ── Contact ── */
+    .contact-block {
+      background: linear-gradient(135deg, rgba(91,79,232,0.15), rgba(0,200,150,0.1));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      margin-top: 32px;
+    }
+    .contact-block h2 { font-size: 20px; margin-bottom: 8px; }
+    .contact-block p  { margin-bottom: 16px; }
+    .email-link {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 10px 24px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: opacity .2s;
+    }
+    .email-link:hover { opacity: .85; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 12px;
+      border-top: 1px solid var(--border);
+      margin-top: 48px;
+    }
+    footer strong { color: var(--secondary); }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 22px; }
+      .block { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Lang switcher -->
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('es')">🇪🇸 Español</button>
+  <button class="lang-btn"        onclick="setLang('en')">🇺🇸 English</button>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ ESPAÑOL -->
+<div id="sec-es" class="section visible">
+<div class="container">
+
+  <div class="logo-row">
+    <div class="logo-icon">🌍</div>
+    <div>
+      <div class="logo-text">LinguaCall</div>
+      <div class="logo-sub">by ELUMI</div>
+    </div>
+  </div>
+
+  <span class="updated">Actualizado: junio 2026</span>
+  <h1>Política de Privacidad</h1>
+  <p class="subtitle">
+    En ELUMI nos tomamos en serio tu privacidad. Esta política explica qué datos recopilamos,
+    cómo los usamos y qué derechos tienes sobre ellos al usar la aplicación LinguaCall.
+  </p>
+
+  <!-- 1 -->
+  <div class="block">
+    <div class="block-header">
+      <div class="block-icon">📋</div>
+      <h2>1. Información que recopilamos</h2>
+    </div>
+    <p>Recopilamos únicamente los datos necesarios para que la app funcione:</p>
+    <ul>
+      <li><strong>Datos de cuenta:</strong> nombre, foto de perfil y correo electrónico obtenidos mediante Google Sign-In.</li>
+      <li><strong>Datos de perfil:</strong> edad, género, país, idioma nativo, idioma a aprender e intereses que tú ingresas voluntariamente.</li>
+      <li><strong>Audio de voz:</strong> capturado en tiempo real durante las llamadas para el sistema de transcripción y doblaje. No se almacena de forma permanente.</li>
+      <li><strong>Mensajes de chat:</strong> los mensajes enviados entre usuarios se almacenan en Firebase Firestore para mostrarlos en la conversación.</li>
+      <li><strong>Datos de uso:</strong> información técnica anónima (versión de app, tipo de dispositivo) para mejorar el servicio.</li>
+    </ul>
+  </div>
+
+  <!-- 2 -->
+  <div class="block">
+    <div class="block-header">
+      <div class="block-icon">🎯</div>
+      <h2>2. Cómo usamos tu información</h2>
+    </div>
+    <ul>
+      <li>Crear y gestionar tu cuenta en la aplicación.</li>
+      <li>Conectarte con otros usuarios para practicar idiomas.</li>
+      <li>Procesar el audio de voz en tiempo real para generar subtítulos y doblaje mediante Google Speech-to-Text, Google Translate y ElevenLabs.</li>
+      <li>Mostrar tu perfil a otros usuarios de la plataforma.</li>
+      <li>Mejorar la experiencia de la app y solucionar errores técnicos.</li>
+    </ul>
+    <div class="highlight">
+      <strong>Importante:</strong> El audio de tus llamadas se procesa en tiempo real y no se graba ni almacena en nuestros servidores. La transcripción de voz se transmite a APIs de terceros (Google, ElevenLabs) únicamente para generar los subtítulos y el doblaje.
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="block">
+    <div class="block-header">
+      <div class="block-icon">🤝</div>
+      <h2>3. Terceros que procesan tus datos</h2>
+    </div>
+    <p>LinguaCall utiliza los siguientes servicios de terceros, cada uno con su propia política de privacidad:</p>
+    <ul>
+      <li><strong>Google Firebase</strong> — autenticación, base de datos y almacenamiento de archivos.</li>
+      <li><strong>Google Speech-to-Text</strong> — transcripción de voz en tiempo real.</li>
+      <li><strong>Google Cloud Translation</strong> — traducción de texto entre idiomas.</li>
+      <li><strong>ElevenLabs</strong> — síntesis de voz para el doblaje en tiempo real.</li>
+      <li><strong>Agora RTC</strong> — infraestructura de llamadas de audio en tiempo real.</li>
+    </ul>
+  </div>
+
+  <!-- 4 -->
+  <div class="block">
+    <div class="block-header">
+      <div class="block-icon">🔒</div>
+      <h2>4. Seguridad de los datos</h2>
+    </div>
+    <p>Implementamos medidas técnicas y organizativas para proteger tu información:</p>
+    <ul>
+      <li>Comunicaciones cifradas mediante HTTPS/TLS en todas las transferencias de datos.</li>
+      <li>Acceso a la base de datos controlado mediante reglas de seguridad de Firebase.</li>
+      <li>Las fotos de perfil se almacenan en Firebase Storage con acceso autenticado.</li>
+      <li>No compartimos tu información personal con terceros para fines publicitarios.</li>
+    </ul>
+  </div>
+
+  <!-- 5 -->
+  <div class="block">
+    <div class="block-header">
+      <div class="block-icon">⏳</div>
+      <h2>5. Retención de datos</h2>
+    </div>
+    <ul>
+      <li><strong>Datos de cuenta y perfil:</strong> se conservan mientras tu cuenta esté activa.</li>
+      <li><strong>Mensajes de chat:</strong> se conservan mientras exista el match entre usuarios.</li>
+      <li><strong>Audio de llamadas:</strong> no se almacena. Se procesa en tiempo real y se descarta inmediatamente.</li>
+      <li><strong>Tras eliminar la cuenta:</strong> todos tus datos personales son eliminados en un plazo máximo de 30 días.</li>
+    </ul>
+  </div>
+
+  <!-- 6 -->
+  <div class="block">
+    <div class="block-header">
+      <div class="block-icon">✅</div>
+      <h2>6. Tus derechos</h2>
+    </div>
+    <p>De acuerdo con las leyes de protección de datos aplicables, tienes derecho a:</p>
+    <ul>
+      <li><strong>Acceso:</strong> solicitar una copia de los datos que tenemos sobre ti.</li>
+      <li><strong>Rectificación:</strong> corregir datos incorrectos desde la sección Perfil de la app.</li>
+      <li><strong>Eliminación:</strong> solicitar la eliminación completa de tu cuenta y datos.</li>
+      <li><strong>Portabilidad:</strong> solicitar tus datos en un formato legible.</li>
+      <li><strong>Oposición:</strong> oponerte al procesamiento de tus datos en ciertos casos.</li>
+    </ul>
+    <p style="margin-top:12px;">Para ejercer cualquiera de estos derechos, contáctanos en <strong>supportelumi@gmail.com</strong>.</p>
+  </div>
+
+  <!-- 7 -->
+  <div class="block">
+    <div class="block-header">
+      <div class="block-icon">👶</div>
+      <h2>7. Menores de edad</h2>
+    </div>
+    <p>
+      LinguaCall está dirigida exclusivamente a personas mayores de 18 años. No recopilamos
+      conscientemente datos de menores de edad. Si descubrimos que un menor ha creado una cuenta,
+      la eliminaremos inmediatamente.
+    </p>
+  </div>
+
+  <!-- 8 -->
+  <div class="block">
+    <div class="block-header">
+      <div class="block-icon">🔔</div>
+      <h2>8. Cambios en esta política</h2>
+    </div>
+    <p>
+      Podemos actualizar esta política de privacidad ocasionalmente. Cuando lo hagamos, notificaremos
+      los cambios dentro de la aplicación y actualizaremos la fecha de "última actualización" al inicio
+      de este documento. El uso continuado de la app después de los cambios implica la aceptación
+      de la nueva política.
+    </p>
+  </div>
+
+  <!-- Contact -->
+  <div class="contact-block">
+    <h2>¿Preguntas sobre privacidad?</h2>
+    <p>Estamos aquí para ayudarte. Contacta a nuestro equipo en:</p>
+    <a class="email-link" href="mailto:supportelumi@gmail.com">supportelumi@gmail.com</a>
+    <p style="margin-top:16px; font-size:13px;">ELUMI · Desarrollador de LinguaCall</p>
+  </div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ ENGLISH -->
+<div id="sec-en" class="section">
+<div class="container">
+
+  <div class="logo-row">
+    <div class="logo-icon">🌍</div>
+    <div>
+      <div class="logo-text">LinguaCall</div>
+      <div class="logo-sub">by ELUMI</div>
+    </div>
+  </div>
+
+  <span class="updated">Last updated: June 2026</span>
+  <h1>Privacy Policy</h1>
+  <p class="subtitle">
+    At ELUMI, we take your privacy seriously. This policy explains what data we collect,
+    how we use it, and what rights you have when using the LinguaCall application.
+  </p>
+
+  <!-- 1 -->
+  <div class="block">
+    <div class="block-header">
+      <div class="block-icon">📋</div>
+      <h2>1. Information We Collect</h2>
+    </div>
+    <p>We only collect data necessary for the app to function:</p>
+    <ul>
+      <li><strong>Account data:</strong> name, profile photo, and email address obtained through Google Sign-In.</li>
+      <li><strong>Profile data:</strong> age, gender, country, native language, target language, and interests you voluntarily provide.</li>
+      <li><strong>Voice audio:</strong> captured in real-time during calls for transcription and dubbing. It is not stored permanently.</li>
+      <li><strong>Chat messages:</strong> messages sent between users are stored in Firebase Firestore to display within conversations.</li>
+      <li><strong>Usage data:</strong> anonymous technical information (app version, device type) to improve the service.</li>
+    </ul>
+  </div>
+
+  <!-- 2 -->
+  <div class="block">
+    <div class="block-header">
+      <div class="block-icon">🎯</div>
+      <h2>2. How We Use Your Information</h2>
+    </div>
+    <ul>
+      <li>Create and manage your account in the application.</li>
+      <li>Connect you with other users to practice languages.</li>
+      <li>Process voice audio in real-time to generate subtitles and dubbing via Google Speech-to-Text, Google Translate, and ElevenLabs.</li>
+      <li>Display your profile to other platform users.</li>
+      <li>Improve the app experience and fix technical issues.</li>
+    </ul>
+    <div class="highlight">
+      <strong>Important:</strong> Call audio is processed in real-time and is not recorded or stored on our servers. Voice transcription is sent to third-party APIs (Google, ElevenLabs) solely to generate subtitles and dubbing.
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="block">
+    <div class="block-header">
+      <div class="block-icon">🤝</div>
+      <h2>3. Third Parties That Process Your Data</h2>
+    </div>
+    <p>LinguaCall uses the following third-party services, each with its own privacy policy:</p>
+    <ul>
+      <li><strong>Google Firebase</strong> — authentication, database, and file storage.</li>
+      <li><strong>Google Speech-to-Text</strong> — real-time voice transcription.</li>
+      <li><strong>Google Cloud Translation</strong> — text translation between languages.</li>
+      <li><strong>ElevenLabs</strong> — voice synthesis for real-time dubbing.</li>
+      <li><strong>Agora RTC</strong> — real-time audio call infrastructure.</li>
+    </ul>
+  </div>
+
+  <!-- 4 -->
+  <div class="block">
+    <div class="block-header">
+      <div class="block-icon">🔒</div>
+      <h2>4. Data Security</h2>
+    </div>
+    <p>We implement technical and organizational measures to protect your information:</p>
+    <ul>
+      <li>Encrypted communications via HTTPS/TLS for all data transfers.</li>
+      <li>Database access controlled through Firebase security rules.</li>
+      <li>Profile photos stored in Firebase Storage with authenticated access.</li>
+      <li>We do not share your personal information with third parties for advertising purposes.</li>
+    </ul>
+  </div>
+
+  <!-- 5 -->
+  <div class="block">
+    <div class="block-header">
+      <div class="block-icon">⏳</div>
+      <h2>5. Data Retention</h2>
+    </div>
+    <ul>
+      <li><strong>Account and profile data:</strong> retained while your account is active.</li>
+      <li><strong>Chat messages:</strong> retained while the match between users exists.</li>
+      <li><strong>Call audio:</strong> not stored. Processed in real-time and immediately discarded.</li>
+      <li><strong>After account deletion:</strong> all personal data is deleted within 30 days.</li>
+    </ul>
+  </div>
+
+  <!-- 6 -->
+  <div class="block">
+    <div class="block-header">
+      <div class="block-icon">✅</div>
+      <h2>6. Your Rights</h2>
+    </div>
+    <p>Under applicable data protection laws, you have the right to:</p>
+    <ul>
+      <li><strong>Access:</strong> request a copy of the data we hold about you.</li>
+      <li><strong>Rectification:</strong> correct inaccurate data from the Profile section of the app.</li>
+      <li><strong>Deletion:</strong> request complete deletion of your account and data.</li>
+      <li><strong>Portability:</strong> request your data in a readable format.</li>
+      <li><strong>Objection:</strong> object to the processing of your data in certain cases.</li>
+    </ul>
+    <p style="margin-top:12px;">To exercise any of these rights, contact us at <strong>supportelumi@gmail.com</strong>.</p>
+  </div>
+
+  <!-- 7 -->
+  <div class="block">
+    <div class="block-header">
+      <div class="block-icon">👶</div>
+      <h2>7. Minors</h2>
+    </div>
+    <p>
+      LinguaCall is intended exclusively for users 18 years of age or older. We do not
+      knowingly collect data from minors. If we discover that a minor has created an account,
+      we will delete it immediately.
+    </p>
+  </div>
+
+  <!-- 8 -->
+  <div class="block">
+    <div class="block-header">
+      <div class="block-icon">🔔</div>
+      <h2>8. Changes to This Policy</h2>
+    </div>
+    <p>
+      We may update this privacy policy from time to time. When we do, we will notify users
+      within the app and update the "last updated" date at the top of this document.
+      Continued use of the app after changes implies acceptance of the new policy.
+    </p>
+  </div>
+
+  <!-- Contact -->
+  <div class="contact-block">
+    <h2>Privacy Questions?</h2>
+    <p>We're here to help. Contact our team at:</p>
+    <a class="email-link" href="mailto:supportelumi@gmail.com">supportelumi@gmail.com</a>
+    <p style="margin-top:16px; font-size:13px;">ELUMI · Developer of LinguaCall</p>
+  </div>
+
+</div>
+</div>
+
+<!-- Footer -->
+<footer>
+  © 2026 <strong>ELUMI</strong> · LinguaCall · Todos los derechos reservados / All rights reserved
+</footer>
+
+<script>
+  function setLang(lang) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('sec-' + lang).classList.add('visible');
+    event.target.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
